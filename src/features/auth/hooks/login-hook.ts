@@ -6,8 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoginField } from "../types/auth";
 import { useMutation } from "@tanstack/react-query";
 import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export function useLogin() {
+  const router = useRouter();
+
   const {
     handleSubmit,
     control,
@@ -21,7 +24,7 @@ export function useLogin() {
     },
     mode: "onSubmit",
     resolver: zodResolver(LoginFormSchema),
-  }); 
+  });
   const onSubmit = (values: LoginField) => {
     mutate(values);
   };
@@ -40,13 +43,11 @@ export function useLogin() {
     },
 
     onSuccess: () => {
-      
       const callbackUrl =
         new URLSearchParams(window.location.search).get("callbackUrl") || "/";
-      location.href = callbackUrl;
+      router.replace(callbackUrl);
     },
     onError: () => {
-
       setError("form", {
         message: "something went wrong",
       });
