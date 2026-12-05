@@ -74,30 +74,6 @@ npm run lint
 npm run build
 ```
 
-## Project quality snapshot
-
-**Current assessment: strong MVP and portfolio-ready; not production-ready without a hardening pass.**
-
-### What is already strong
-
-- Clear feature-first organization with a dedicated boundary for auth, admin, user, and account workflows.
-- Next.js App Router usage is meaningful: server-rendered screens, server actions, route handlers, parallel dashboard slots, and middleware-based access checks.
-- The UI accounts for real application states with pagination, infinite scrolling, loading skeletons, filtering, sorting, and form validation.
-- Authentication and backend access are centralized around a NextAuth session and bearer-token forwarding model.
-- The production build currently completes successfully.
-
-### Highest-priority improvements
-
-1. Add unit and integration tests for authentication, role access, exam timers, submissions, mutations, and API error states. There is currently no test runner or test suite in the repository.
-2. Make `zod` a direct dependency because application source files import it directly; do not rely on it arriving transitively through another package.
-3. Resolve the existing ESLint error in `src/shared/components/hooks/usetimer-hook.ts` and reduce the current unused-variable and React Hook dependency warnings.
-4. Add a CI pipeline that runs lint, type checking, build, and tests on every pull request.
-5. Add an explicit API client/error boundary strategy so backend failures, expired sessions, empty data, and malformed responses have consistent user-facing behavior.
-6. Review authorization at the backend and route-handler boundaries. Client role selection and middleware redirects improve UX, but they are not a substitute for server-side authorization.
-7. Add observability for failed authentication, exam submission errors, and admin actions, while keeping tokens and personal data out of logs.
-
-These changes would move the project from a capable MVP to a more dependable production application. The current architecture is a good foundation; the main gap is verification and operational hardening, not the choice of framework.
-
 ## Application architecture
 
 The codebase follows a feature-first structure on top of the Next.js App Router:
